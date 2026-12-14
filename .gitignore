@@ -1,0 +1,7 @@
+node_modules
+dist
+
+# Videos stay on this computer
+*.mp4
+*.webm
+*.mov
