@@ -1,13 +1,15 @@
 import { PLANS, SHELF, STORE, money } from '../data/product.js';
+import { JARS, SPOTS, TALL, WIDE } from '../data/shelf.js';
 import Icon from './Icon.jsx';
 import { useReveal } from './useReveal.js';
 
-// [glass, cap] of each bottle on the plank
-const BOTTLES = [
-  ['#7a3d1c', '#f4f1ea'], ['#7a3d1c', '#23262b'], ['#f1eee8', '#2f62b5'], ['#7a3d1c', '#f4f1ea'], ['#f1eee8', '#2e8a55'],
-  ['#f1eee8', '#cf3a2c'], ['#7a3d1c', '#f4f1ea'], ['#7a3d1c', '#23262b'], ['#f1eee8', '#23262b'],
-];
-const HEIGHTS = [60, 74, 80, 64, 88, 62, 72, 70, 92];
+// Each bottle is one slice of public/images/shelf.webp
+const SLICES = SPOTS.map(({ x, width }) => ({
+  width: `${(width / WIDE) * 100}%`,
+  aspectRatio: `${width} / ${TALL}`,
+  backgroundSize: `${(WIDE / width) * 100}% 100%`,
+  backgroundPosition: `${(x / (WIDE - width)) * 100}% 0`,
+}));
 const ROWS = [
   ['Bottles to reorder', SHELF.length, 1],
   ['Lids to open', SHELF.length, 1],
@@ -27,11 +29,7 @@ export default function Compare() {
       <div className="cards">
         <article className="old" ref={old}>
           <div className="plank" aria-hidden="true">
-            {SHELF.map((name, i) => (
-              <span key={name} style={{ '--c': BOTTLES[i][0], '--lid': BOTTLES[i][1], '--h': `${HEIGHTS[i]}%`, '--i': i }}>
-                <b>{name.replace('Vitamin ', '')}</b>
-              </span>
-            ))}
+            {JARS.map(({ name }, i) => <span key={name} style={{ ...SLICES[i], '--i': i }} />)}
           </div>
           <h3 className="eyebrow">Separate bottles</h3>
           <p className="figure"><b>{SHELF.length}</b> pills a day</p>

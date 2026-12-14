@@ -32,7 +32,7 @@ export async function createStudio({ hdr, width, height }) {
       await tracer.setScene(scene, camera);
       const began = performance.now();
       do {
-        if (performance.now() - began > 400000) throw new Error('render timed out');
+        if (performance.now() - began > 1500000) throw new Error('render timed out');
         tracer.renderSample();
         await new Promise(requestAnimationFrame);
       } while (!tracer.complete);
@@ -52,12 +52,12 @@ export const material = {
   frost: () => new THREE.MeshPhysicalMaterial({
     color: '#e6eaf4', roughness: 0.42, transmission: 0.76, ior: 1.3, thickness: 0, specularIntensity: 1, side: THREE.DoubleSide,
   }),
-  lid: () => new THREE.MeshPhysicalMaterial({ color: '#b3123f', roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.12, side: THREE.DoubleSide }),
-  berry: () => new THREE.MeshPhysicalMaterial({ color: '#bf1748', roughness: 0.22, clearcoat: 0.8, clearcoatRoughness: 0.08 }),
-  cream: () => new THREE.MeshPhysicalMaterial({ color: '#e9eef0', roughness: 0.25, clearcoat: 0.8, clearcoatRoughness: 0.08 }),
+  lid: () => new THREE.MeshPhysicalMaterial({ color: '#d9540f', roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.12, side: THREE.DoubleSide }),
+  orange: () => new THREE.MeshPhysicalMaterial({ color: '#e8640f', roughness: 0.22, clearcoat: 0.8, clearcoatRoughness: 0.08 }),
+  cream: () => new THREE.MeshPhysicalMaterial({ color: '#f0e2c8', roughness: 0.25, clearcoat: 0.8, clearcoatRoughness: 0.08 }),
 };
 
-// The showpiece capsule. Berry lid on the +y end, clear shell with loose golden grains on the other.
+// The showpiece capsule. Orange lid on the +y end, clear shell with loose golden grains on the other.
 export function makeCapsule() {
   const root = new THREE.Group();
   const lid = new THREE.Mesh(geo.bigLid, material.lid());
@@ -107,7 +107,7 @@ export function makeSet(count) {
   cap.add(new THREE.Mesh(geo.cap, material.lid()), liner);
 
   const pills = new THREE.Group();
-  const lid = material.berry();
+  const lid = material.orange();
   const base = material.cream();
   for (let i = 0; i < count; i++) {
     const pill = new THREE.Group();
@@ -128,12 +128,12 @@ export function makeSet(count) {
   };
 }
 
-const SHADOW = [38, 44, 56];
-export const MIST = '#d9e2e5';
-const MIST_RGB = [217, 226, 229];
+const SHADOW = [74, 44, 20];
+export const SAND = '#e9dfc9';
+const SAND_RGB = [233, 223, 201];
 
 // Keeps the product and its contact shadow, and makes everything else transparent.
-// on: 'mist' blends the outline into the mist-coloured page. Leave it out for a clean cut-out.
+// on: 'sand' blends the outline into the sand-coloured page. Leave it out for a clean cut-out.
 export function cutOut(shot, plate, mask, { on, shade = 1 } = {}) {
   const { width, height } = shot;
   const read = (el) => el.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, width, height).data;
@@ -149,7 +149,7 @@ export function cutOut(shot, plate, mask, { on, shade = 1 } = {}) {
       o[i + 3] = on ? 255 : a * 255;
       for (let c = 0; c < 3; c++) {
         o[i + c] = on
-          ? a * s[i + c] + (1 - a) * Math.min(255, (s[i + c] / p[i + c]) * MIST_RGB[c])
+          ? a * s[i + c] + (1 - a) * Math.min(255, (s[i + c] / p[i + c]) * SAND_RGB[c])
           : Math.min(255, Math.max(0, (s[i + c] - (1 - a) * p[i + c]) / a));
       }
     } else {
@@ -202,8 +202,8 @@ export async function createPour({ hdr, width, screen, samples, count }) {
   const scene = new THREE.Scene();
   scene.environment = studio.env;
   scene.environmentIntensity = 1.15;
-  scene.background = new THREE.Color(MIST);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: MIST, roughness: 1 }));
+  scene.background = new THREE.Color(SAND);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: SAND, roughness: 1 }));
   floor.position.y = -3;
   const set = makeSet(count);
   const world = new THREE.Group();
@@ -222,6 +222,6 @@ export async function createPour({ hdr, width, screen, samples, count }) {
     scene.updateMatrixWorld(true);
     const shot = await studio.shoot(scene, camera, samples);
     const outline = await mask([world], camera);
-    return cutOut(shot, plate, outline, { on: 'mist' });
+    return cutOut(shot, plate, outline, { on: 'sand' });
   };
 }

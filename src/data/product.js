@@ -50,8 +50,8 @@ export const RITUAL = [
 // put real reviews (text, name, note) here before you launch.
 const SAMPLE = { name: 'Customer name', note: 'Sample review, replace before launch' };
 export const MORNINGS = [
-  { tag: 'One lid', text: 'I used to open nine lids before coffee. Now I open one, and the kettle is still boiling.', color: 'mist', ...SAMPLE },
-  { tag: 'Stuck with it', text: 'This is the first routine I have kept. The bottle sits next to my keys, so I see it every day.', color: 'wine', ...SAMPLE },
-  { tag: 'Label reader', text: 'Every nutrient and every amount is on one label. I could check it against my old shelf in a minute.', color: 'honey', ...SAMPLE },
-  { tag: 'Never runs out', text: 'The refill pouch turns up before the bottle is empty. I have stopped keeping count.', color: 'berry', ...SAMPLE },
+  { tag: 'One lid', text: 'I used to open nine lids before coffee. Now I open one, and the kettle is still boiling.', color: 'sand', ...SAMPLE },
+  { tag: 'Stuck with it', text: 'This is the first routine I have kept. The bottle sits next to my keys, so I see it every day.', color: 'green', ...SAMPLE },
+  { tag: 'Label reader', text: 'Every nutrient and every amount is on one label. I could check it against my old shelf in a minute.', color: 'gold', ...SAMPLE },
+  { tag: 'Never runs out', text: 'The refill pouch turns up before the bottle is empty. I have stopped keeping count.', color: 'orange', ...SAMPLE },
 ];

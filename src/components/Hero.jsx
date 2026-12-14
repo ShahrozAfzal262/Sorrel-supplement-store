@@ -3,13 +3,11 @@ import { useCart } from '../context/CartContext.jsx';
 import { FORMULA, PLANS, STORE, money, perDay } from '../data/product.js';
 import Icon from './Icon.jsx';
 import Sprig from './Sprig.jsx';
-import { useReveal } from './useReveal.js';
 
-// The picture, then the white introduction. Both scroll like any other part of the page.
+// The picture, then the white text. Both scroll like any other part of the page.
 export default function Hero() {
   const { count, setOpen } = useCart();
   const intro = useRef(null);
-  const title = useReveal();
   const name = STORE.name[0].toUpperCase() + STORE.name.slice(1);
 
   useEffect(() => {
@@ -54,15 +52,9 @@ export default function Hero() {
         </div>
         <a className="button big tap" href="#buy">See the bottle <Icon name="arrow" /></a>
       </section>
-      <section className="intro" ref={intro}>
-        <p className="eyebrow">What is {STORE.name}?</p>
-        <h2 className="rise" ref={title}>
-          <span>{name} is one daily multivitamin: {FORMULA.length} essential vitamins and minerals in a single vegan capsule, taken <em>once a day.</em></span>
-        </h2>
-        <div>
-          <p>Keep scrolling and nine bottles turn into one. You will see what goes into the capsule, how much of each nutrient you get, and how it compares with a full shelf.</p>
-          <p>Then pick what suits you: subscribe and save at {money(PLANS.subscribe.price)} a month, which is {perDay(PLANS.subscribe)} a day, or buy one bottle for {money(PLANS.once.price)}. Express checkout, and 30 days to get your money back.</p>
-        </div>
+      <section className="plain" ref={intro}>
+        <p><b>{name}</b> is a <b>daily multivitamin</b> for people who want one simple habit: <b>{FORMULA.length} essential vitamins and minerals</b> in one <b>vegan capsule</b>, taken once a day.</p>
+        <p>The <b>story below</b> shows nine bottles become one, how much of each nutrient you get, and <b>one capsule next to the whole shelf</b>. Then you pick a plan: <b>subscribe and save</b> ({money(PLANS.subscribe.price)} a month, or {perDay(PLANS.subscribe)} a day) or buy once, with express checkout and a 30-day money-back guarantee.</p>
       </section>
     </div>
   );

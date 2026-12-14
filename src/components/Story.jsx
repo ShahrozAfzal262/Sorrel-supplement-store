@@ -46,7 +46,7 @@ export default function Story() {
         const a = ((i * 40 - 90 + go * 70) * Math.PI) / 180;
         const bob = calm ? 0 : Math.sin(time * 0.8 + i * 1.7) * 4;
         const sin = Math.sin(a);
-        const rx = w * (phone ? (i === 4 || i === 5 ? 0.62 : 0.32) : 0.39);
+        const rx = w * (phone ? (i === 4 || i === 5 ? 0.6 : 0.29) : 0.39);
         const x = Math.cos(a) * rx * (1 - go);
         const y = (phone ? Math.sign(sin) * Math.max(0.42, Math.abs(sin)) : sin) * h * 0.32 * (1 - go) + bob;
         show(chip, t < 1.4 ? 0 : pop * (1 - ramp(go, 0.75, 1)),
@@ -122,11 +122,11 @@ export default function Story() {
       const grown = seg(t, 8.24, 8.42);
       show(el.grown, grown * (1 - seg(t, 9.34, 9.44)), `translateY(${(1 - grown) * 26}px)`);
 
-      // The dot turns wine red and floods the screen
+      // The dot turns green and floods the screen
       const flood = ramp(t, 10.1, 10.38);
       const dark = t >= 10.38;
       show(el.flood, t > 10.02 && !dark ? 1 : 0, `translate(-50%, -50%) scale(${0.006 + flood ** 1.8})`);
-      root.toggleAttribute('data-wine', dark);
+      root.toggleAttribute('data-green', dark);
 
       // The bottle and text fade up; the ring draws itself clockwise and the names follow it
       const arrive = seg(t, 10.38, 10.56);

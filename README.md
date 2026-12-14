@@ -12,7 +12,7 @@ React + Vite store with a scroll-driven story. The product pictures and the pour
 | --- | --- |
 | `public/images/` | Photos (sources in `CREDITS.md`) and product stills |
 | `src/data/product.js` | Store name, prices, nutrients, ritual steps, card texts |
-| `src/components/` | One file per section. `Hero.jsx`: picture and intro. `Film.jsx`: the video and the words laid over it. `Story.jsx`: the scroll version with our own bottle, shown when the video is missing (videos are not in git) |
+| `src/components/` | One file per section. `Hero.jsx`: picture and intro. `Film.jsx`: the video and the words laid over it. `About.jsx`: the text under it. `Story.jsx`: the scroll story |
 | `src/story/` | `timeline.js`: how much scrolling each moment gets. `film.js`: plays the pour frames |
 | `src/context/CartContext.jsx` | Cart (subscription and one-time), saved in the browser |
 | `src/studio/` | Bottle model, label artwork, physics, photo scenes. Used only to make pictures |

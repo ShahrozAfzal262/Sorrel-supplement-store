@@ -1,7 +1,7 @@
 import { PLANS, STORE, money } from '../data/product.js';
 import { useCart } from '../context/CartContext.jsx';
 
-// Story.jsx sets data-dark on the header while the wine-red scene is on screen.
+// Story.jsx sets data-dark on the header while the green scene is on screen.
 export default function Navbar() {
   const { count, setOpen } = useCart();
   return (

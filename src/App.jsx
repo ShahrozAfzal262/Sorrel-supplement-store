@@ -3,6 +3,8 @@ import { CartProvider } from './context/CartContext.jsx';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import Film from './components/Film.jsx';
+import About from './components/About.jsx';
+import Story from './components/Story.jsx';
 import Lifestyle from './components/Lifestyle.jsx';
 import Marquee from './components/Marquee.jsx';
 import Ritual from './components/Ritual.jsx';
@@ -28,16 +30,20 @@ function Shop() {
       <main>
         <Hero />
         <Film />
-        <Lifestyle />
-        <Marquee />
-        <Ritual />
-        <Compare />
-        <Mornings />
-        <Product />
-        <Faq />
-        <Closing />
+        <About />
+        <div className="mount">
+          <Story />
+          <Lifestyle />
+          <Marquee />
+          <Ritual />
+          <Compare />
+          <Mornings />
+          <Product />
+          <Faq />
+          <Closing />
+          <Footer />
+        </div>
       </main>
-      <Footer />
       <CartDrawer />
     </>
   );

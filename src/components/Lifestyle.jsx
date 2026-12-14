@@ -10,8 +10,8 @@ export default function Lifestyle() {
   return (
     <section className="lifestyle" ref={ref}>
       <div className="pin">
-        <img className="blur" src="/images/morning.webp" alt="" />
-        <div className="frame"><img src="/images/morning.webp" alt="A young man smiling beside a bright window" /></div>
+        <img className="blur" src="/images/laugh.webp" alt="" />
+        <div className="frame"><img src="/images/laugh.webp" alt="A laughing man in a linen shirt holding a bottle of sorrel" /></div>
         <h2><b>Done</b> <b>before</b><br /><b>the</b> <b><em>kettle</em></b> <b>boils.</b></h2>
       </div>
     </section>

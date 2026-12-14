@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { FEATURES, FORMULA, STORE } from '../data/product.js';
-import Story from './Story.jsx';
 import { mix, ramp, seg } from '../story/timeline.js';
 
 // Plays one part of the video and lays our own words over the ones filmed in it.
@@ -28,10 +27,10 @@ function scrolled(t) {
   return mix(from, to, ramp(t, a, b)) / 956;
 }
 
-// The video is not in the git repository. Where it is missing, our own scroll film takes its place.
+// The video is not in the git repository. Where it is missing, this part is left out.
 export default function Film() {
   const [missing, setMissing] = useState(false);
-  return missing ? <Story /> : <Reel onMissing={() => setMissing(true)} />;
+  return missing ? null : <Reel onMissing={() => setMissing(true)} />;
 }
 
 function Reel({ onMissing }) {
@@ -92,19 +91,14 @@ function Reel({ onMissing }) {
     }, { rootMargin: '10% 0px' });
     io.observe(card.current);
 
-    // "Inside" in the menu goes to the part about the formula
-    const jump = () => { if (location.hash === '#formula') v.currentTime = 10.6; };
-    addEventListener('hashchange', jump);
     return () => {
-      removeEventListener('hashchange', jump);
       cancelAnimationFrame(raf);
       io.disconnect();
     };
   }, []);
 
   return (
-    <section className="film" id="story">
-      <span className="jump" id="formula" />
+    <section className="film">
       <div className="reel" ref={card}>
         <video ref={video} src={VIDEO} onError={onMissing} muted playsInline preload="auto" aria-label="Nine bottles become one capsule, the bottle opens and the capsules pour out" />
         <div className="patch shelf" data-k="shelf"><h2>Nine lids to open, <br /><em>every</em> single morning.</h2></div>

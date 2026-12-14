@@ -1,14 +1,15 @@
 // The product stills: cut-outs for the page and full photographs for the cards.
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { makePouch } from './bottle.js';
-import { THREE, BOTTOM, CAP_Y, createMasker, createStudio, cutOut, geo, makeCapsule, makeSet, material, MIST } from './studio.js';
+import { SHELF_SIZE, buildShelf } from './shelf.js';
+import { THREE, BOTTOM, CAP_Y, createMasker, createStudio, cutOut, geo, makeCapsule, makeSet, material, SAND } from './studio.js';
 
 let studio;
 let size = '';
 
 const identity = [0, 0, 0, 1];
 
-async function cutout(width, height, samples, build, background = MIST) {
+async function cutout(width, height, samples, build, { background = SAND, whole = false } = {}) {
   const scene = new THREE.Scene();
   scene.environment = studio.env;
   scene.environmentIntensity = 1.15;
@@ -24,7 +25,8 @@ async function cutout(width, height, samples, build, background = MIST) {
   const c = plate.getContext('2d');
   c.fillStyle = background;
   c.fillRect(0, 0, width, height);
-  return trim(cutOut(shot, plate, mask));
+  const cut = cutOut(shot, plate, mask);
+  return whole ? cut : trim(cut);
 }
 
 // Crops to the object, so the page can size and place it exactly
@@ -160,7 +162,7 @@ function productSet(o, { open = false } = {}) {
 }
 
 // Loose capsules lying flat: [x, z, turn]
-function scatter(scene, spots, y = 0, lids = material.berry(), bases = material.cream()) {
+function scatter(scene, spots, y = 0, lids = material.orange(), bases = material.cream()) {
   for (const [x, z, turn] of spots) {
     const pill = new THREE.Group();
     const low = new THREE.Mesh(geo.big, bases);
@@ -194,7 +196,7 @@ async function photo(o, w, h, build) {
   const scene = new THREE.Scene();
   scene.environment = studio.env;
   scene.environmentIntensity = 0.62;
-  scene.background = new THREE.Color('#b4c4ca');
+  scene.background = new THREE.Color('#d2c0ab');
   const camera = new THREE.PerspectiveCamera(22, w / h, 0.1, 200);
   await build(scene, camera);
   scene.updateMatrixWorld(true);
@@ -241,15 +243,21 @@ const SCENES = {
     }),
   },
 
+  // Nine ordinary bottles in a row. The page cuts them apart with src/data/shelf.js.
+  shelf: {
+    size: SHELF_SIZE,
+    make: (o, w, h) => cutout(w, h, o.samples, buildShelf, { whole: true }),
+  },
+
   // On a block of stone against a plaster wall, in leaf shade
   stone: {
     size: [1000, 1100],
     make: (o, w, h) => photo(o, w, h, async (scene, camera) => {
-      const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), await surface('beige_wall_001', { repeat: [5, 4], color: '#aebfc5', bump: 1.6, plain: true }));
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), await surface('beige_wall_001', { repeat: [5, 4], color: '#cbb8a2', bump: 1.6, plain: true }));
       wall.position.set(0, 5, -3);
       const block = rock(6, 5, 4.4, await stone([1, 0.9]));
       block.position.y = -2.5;
-      const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 30).rotateX(-Math.PI / 2), await surface('beige_wall_001', { repeat: [5, 4], color: '#aebfc5', bump: 1.6, plain: true }));
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 30).rotateX(-Math.PI / 2), await surface('beige_wall_001', { repeat: [5, 4], color: '#cbb8a2', bump: 1.6, plain: true }));
       floor.position.y = -5;
       const { world } = productSet(o);
       world.rotation.y = 0.12;
@@ -282,7 +290,7 @@ const SCENES = {
   pouch: {
     size: [1000, 1100],
     make: (o, w, h) => photo(o, w, h, async (scene, camera) => {
-      const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), await surface('beige_wall_001', { repeat: [5, 4], color: '#aebfc5', bump: 1.6, plain: true }));
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), await surface('beige_wall_001', { repeat: [5, 4], color: '#cbb8a2', bump: 1.6, plain: true }));
       wall.position.set(0, 5, -4);
       const top = new THREE.Mesh(new THREE.PlaneGeometry(40, 14).rotateX(-Math.PI / 2), await stone([6, 2]));
       top.position.z = 3;
@@ -307,7 +315,7 @@ const SCENES = {
     make: (o, w, h) => photo(o, w, h, async (scene, camera) => {
       const counter = new THREE.Mesh(new THREE.PlaneGeometry(60, 30).rotateX(-Math.PI / 2), await stone([8, 4], 0.3));
       counter.position.z = 6;
-      const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), await surface('beige_wall_001', { repeat: [6, 4], color: '#aebfc5', bump: 1.6, plain: true }));
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), await surface('beige_wall_001', { repeat: [6, 4], color: '#cbb8a2', bump: 1.6, plain: true }));
       wall.position.set(0, 10, -7);
       const { world } = productSet(o);
       world.position.x = 1.55;
