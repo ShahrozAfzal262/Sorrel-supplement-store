@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { FEATURES, FORMULA, STORE } from '../data/product.js';
 import { mix, ramp, seg } from '../story/timeline.js';
 
-// Plays one part of the video and lays our own words over the ones filmed in it.
-const VIDEO = '/images/supplement1.mp4';
+// Plays the video and lays our own words over the ones filmed in it.
+// The file begins 1.45 s into the original, and every time below is counted in the original.
+const VIDEO = '/images/sorrel-film.mp4';
 const START = 1.45;
 const STOP = 12;
 
@@ -27,7 +28,7 @@ function scrolled(t) {
   return mix(from, to, ramp(t, a, b)) / 956;
 }
 
-// The video is not in the git repository. Where it is missing, this part is left out.
+// Where the video is missing, this part is left out.
 export default function Film() {
   const [missing, setMissing] = useState(false);
   return missing ? null : <Reel onMissing={() => setMissing(true)} />;
@@ -54,7 +55,7 @@ function Reel({ onMissing }) {
     let raf = 0;
     let seen = false;
     const paint = () => {
-      const t = v.currentTime;
+      const t = v.currentTime + START;
       const y = -scrolled(t);
       show(el.shelf, t < 1.96 ? 1 : 0);
       say(el.shelf, 1 - ramp(t, 1.86, 1.94));
@@ -73,12 +74,12 @@ function Reel({ onMissing }) {
     const loop = () => {
       raf = requestAnimationFrame(loop);
       if (v.readyState < 1) return;
-      if (!v.seeking && (v.currentTime < START - 0.02 || v.currentTime >= STOP || v.ended)) v.currentTime = START;
-      const rate = speed(v.currentTime);
+      if (!v.seeking && (v.currentTime >= STOP - START || v.ended)) v.currentTime = 0;
+      const rate = speed(v.currentTime + START);
       if (v.playbackRate !== rate) v.playbackRate = rate;
       if (v.paused !== held.current) {
         if (held.current) v.pause();
-        else v.play().catch(() => setPaused(true)); // the browser refused: the play button starts it
+        else v.play().catch((e) => { if (e.name === 'NotAllowedError') setPaused(true); }); // the browser refused: the play button starts it
       }
       paint();
     };

@@ -10,4 +10,4 @@ Photos are CC0 (free for commercial use, no credit required).
 `bottle`, `capsule`, `shelf`, `stone`, `spill`, `pouch` and the frames in `pour` are rendered with `npm run images`.
 Their studio light, stone, plaster and plant come from https://polyhaven.com (CC0).
 
-Not free stock, get permission before launch: `h1.webp`, `hero.webp` (made from it), `laugh.webp` (a frame of the video, label changed) and `supplement1.mp4` (a Dribbble design shot and video by another agency).
+Not free stock, get permission before launch: `h1.webp`, `hero.webp` (made from it), `laugh.webp` (a frame of the video, label changed) and `sorrel-film.mp4` (a part of the video, label changed). They come from a Dribbble design shot and video by another agency.

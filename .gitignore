@@ -1,7 +1,8 @@
 node_modules
 dist
 
-# Videos stay on this computer
+# Videos stay on this computer, except the one the page plays
 *.mp4
 *.webm
 *.mov
+!public/images/sorrel-film.mp4

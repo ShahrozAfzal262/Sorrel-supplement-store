@@ -77,8 +77,7 @@ fieldset { border: 0; padding: 0; }
 .film { position: relative; padding: 0 var(--gutter) var(--space); background: #fff; scroll-margin-top: 86px; }
 .film .jump { top: -86px; }
 .reel { --sand: #e8dfc8; position: relative; width: min(100%, (100svh - 110px) * 1.498); aspect-ratio: 1432 / 956; margin-inline: auto; overflow: hidden; border-radius: clamp(14px, 2vw, 28px); background: var(--sand); container-type: inline-size; color: #20211d; text-align: center; }
-/* Crops the filmed menu bar and the rounded corners: the frame is 1432 x 956 at 84, 156 of a 1600 x 1200 video */
-.reel video { position: absolute; left: -5.866%; top: -16.318%; width: 111.732%; max-width: none; }
+.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .reel > :not(video, button) { position: absolute; visibility: hidden; }
 .reel h2 { font-size: 5.3cqw; line-height: 1.02; }
 .reel em { color: #e0622a; }
