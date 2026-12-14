@@ -13,7 +13,7 @@ export default function Mornings() {
         <h2 className="rise" ref={title}><span>Notes from</span><span>the <em>kitchen.</em></span></h2>
         <p>What it is like to keep one bottle where nine used to stand.</p>
         <div className="people">
-          <span aria-hidden="true">{MORNINGS.map((m) => <i key={m.tag} data-color={m.color}><Sprig /></i>)}</span>
+          <span>{[1, 2, 3, 4, 5, 6].map((n) => <img key={n} src={`/images/people/${n}.webp`} alt="" width="40" height="40" loading="lazy" />)}</span>
           <p>Early risers, snoozers and <b>everyone between.</b></p>
         </div>
         <a href="#buy">Pick a plan <Icon name="arrow" /></a>

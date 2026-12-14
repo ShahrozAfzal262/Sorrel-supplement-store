@@ -298,11 +298,10 @@ fieldset { border: 0; padding: 0; }
 .mornings .lead { position: sticky; top: 18vh; display: grid; gap: 20px; justify-items: start; }
 .mornings .lead > p:not(.eyebrow) { max-width: 24em; }
 .mornings .lead a { font-weight: 650; text-underline-offset: 8px; text-decoration-color: var(--berry); text-decoration-thickness: 1.5px; }
-.people { display: flex; align-items: center; gap: 16px; padding: 12px 22px 12px 16px; border-radius: 99px; background: #dfe7e9; font-size: 14px; line-height: 1.35; max-width: 400px; }
+.people { display: flex; align-items: center; gap: 16px; padding: 12px 22px 12px 16px; border-radius: 99px; background: #dfe7e9; font-size: 14px; line-height: 1.35; max-width: 440px; }
 .people > span { display: flex; flex: none; }
-.people i { display: grid; place-items: center; width: 36px; height: 36px; margin-left: -10px; border-radius: 50%; border: 2px solid var(--page); }
-.people i:first-child { margin-left: 0; }
-.people .sprig { fill: currentColor; }
+.people img { width: 40px; height: 40px; margin-left: -13px; border-radius: 50%; border: 2px solid #f4f8f8; object-fit: cover; }
+.people img:first-child { margin-left: 0; }
 .people b { color: var(--berry-dark); font-weight: 600; }
 .mornings ul { display: grid; gap: 12vh; padding-bottom: 4vh; }
 .mornings li { position: sticky; top: calc(16vh + var(--i) * 22px); display: grid; gap: 26px; min-height: 350px; align-content: space-between; padding: 34px 38px; border-radius: 26px; box-shadow: 0 24px 50px rgb(40 60 72 / 0.18); }

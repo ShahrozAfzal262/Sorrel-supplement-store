@@ -6,6 +6,7 @@ Photos are CC0 (free for commercial use, no credit required).
 - morning: Matt Moloney, https://stocksnap.io/photo/smiling-man-3LMPSCJQGQ
 - flatlay: JESHOOTS.com, https://stocksnap.io/photo/breakfast-bowl-V9AOG26R2W
 - glass: Abishkaar Chettri, https://wordpress.org/photos/photo/48668dc844/
+- people 1 to 6 (stock models, not customers): Matt Moloney, Kristin Hardwick and Direct Media, https://stocksnap.io/photo/smiling-woman-W6GFOSFAXA, black-portrait-T8VNJRQH7F, business-woman-FPQIEQBMPA, business-man-7BQNRHB6EX, person-smiling-QH2V8JROLS, senior-business-UTEZRDTKPP
 
 `bottle`, `capsule`, `stone`, `spill`, `pouch` and the frames in `pour` are rendered with `npm run images`.
 Their studio light, stone, plaster and plant come from https://polyhaven.com (CC0).
