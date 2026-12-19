@@ -10,7 +10,7 @@ React + Vite store with a scroll-driven 3D story (Three.js).
 
 | Path | What it holds |
 | --- | --- |
-| `public/images/` | Photos (sources in `CREDITS.md`) and product stills |
+| `public/images/` | Photos and product stills |
 | `src/data/product.js` | Store name, prices, nutrients, ritual steps, card texts |
 | `src/components/` | One file per section. `Story.jsx` is the scroll story, with its scene times at the top |
 | `src/context/CartContext.jsx` | Cart (subscription and one-time), saved in the browser |

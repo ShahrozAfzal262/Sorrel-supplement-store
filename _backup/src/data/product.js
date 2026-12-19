@@ -34,7 +34,7 @@ export const FEATURES = [
   ['Refillable', 'Keep the bottle and top it up from a paper pouch.'],
 ];
 
-// Images live in public/images. See CREDITS.md there.
+// Images live in public/images.
 export const RITUAL = [
   { day: 1, title: 'Wake', text: 'One capsule and a glass of water, next to breakfast.', image: 'water' },
   { day: 7, title: 'Settle', text: 'Same spot, same time. The habit starts to run itself.', image: 'spill' },
